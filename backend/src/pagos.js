@@ -1,3 +1,6 @@
+const { ErrorDeNegocio } = require('./errores');
+
+
 // Lo que falta por pagar entre todas las cuotas.
 function calcularSaldo(cuotas) {
   return cuotas.reduce((saldo, cuota) => saldo + cuota.valor - cuota.pagado, 0);
@@ -7,7 +10,7 @@ function calcularSaldo(cuotas) {
 // Recibe las cuotas ordenadas por número.
 function repartirPago(cuotas, monto) {
   if (monto > calcularSaldo(cuotas)) {
-    throw new Error('El pago supera el saldo pendiente del crédito'); // R6
+    throw new ErrorDeNegocio('El pago supera el saldo pendiente del crédito'); // R6
   }
 
   const aplicaciones = [];
