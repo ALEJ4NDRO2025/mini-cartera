@@ -15,3 +15,6 @@ module.exports = {
     directory: path.join(__dirname, 'migrations'),
   },
 };
+
+
+//encargado de modelar la base de datos, crear tablas y relaciones entre ellas.
