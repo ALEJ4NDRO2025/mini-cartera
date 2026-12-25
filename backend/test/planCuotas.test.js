@@ -5,7 +5,7 @@ const {
   calcularValores,
   calcularVencimiento,
   generarPlan,
-} = require('../src/planCuotas');
+} = require('../src/logica/planCuotas');
 
 // Todos los datos salen del ejemplo del enunciado.
 

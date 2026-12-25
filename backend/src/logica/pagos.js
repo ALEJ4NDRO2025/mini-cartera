@@ -1,4 +1,4 @@
-const { ErrorDeNegocio } = require('./errores');
+const { ErrorDeNegocio } = require('../errores');
 
 
 // Lo que falta por pagar entre todas las cuotas.

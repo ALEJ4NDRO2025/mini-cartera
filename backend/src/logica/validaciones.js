@@ -1,4 +1,4 @@
-const { ErrorDeNegocio } = require('./errores.js');
+const { ErrorDeNegocio } = require('../errores');
 
 function exigir(condicion, mensaje) {
   if (!condicion) throw new ErrorDeNegocio(mensaje);

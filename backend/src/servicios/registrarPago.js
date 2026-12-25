@@ -1,6 +1,6 @@
-const db = require('./db.js');
-const {repartirPago} = require('./pagos.js');
-const {ErrorDeNegocio} = require ('./errores.js');
+const db = require('../db');
+const {repartirPago} = require('../logica/pagos');
+const {ErrorDeNegocio} = require ('../errores');
 
 // Cuotas del crédito con lo que lleva pagado cada una.
 async function obtenerCuotas(conexion, creditoId) {

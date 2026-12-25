@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { validarCredito, validarPago } = require('../src/validaciones');
+const { validarCredito, validarPago } = require('../src/logica/validaciones');
 
 const credito = {
   cedula: '1075000111', nombre: 'Ana Pérez', valorEquipo: 1200000,

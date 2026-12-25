@@ -1,6 +1,6 @@
-const db = require('./db');
-const { generarPlan } = require('./planCuotas');
-const { ErrorDeNegocio } = require('./errores');
+const db = require('../db');
+const { generarPlan } = require('../logica/planCuotas');
+const { ErrorDeNegocio } = require('../errores');
 
 const normalizar = (texto) => texto.trim().toLowerCase();
 

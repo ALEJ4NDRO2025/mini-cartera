@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { calcularSaldo, repartirPago } = require('../src/pagos');
+const { calcularSaldo, repartirPago } = require('../src/logica/pagos');
 
 // Las 6 cuotas del ejemplo. "pagados" dice cuánto lleva cada una.
 function crearCuotas(pagados = []) {
