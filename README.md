@@ -188,27 +188,35 @@ escrita; una mejora sería escanearla del comprobante.
 ## Cómo lo resolví
 
 **Cómo trabajé.** Usé Claude como apoyo durante todo el proyecto, por partes pequeñas: base
-de datos, cálculos, pagos, API, interfaz y documentación, con commits a medida que avanzaba.
+de datos, cálculos, pagos, API, interfaz y documentación. Probaba cada parte antes de seguir
+con la siguiente y guardaba el avance en commits.
 
 **Qué hizo la IA.** Generó buena parte del código: la lógica de cuotas y pagos, los
-servicios, los tests, las consultas SQL y la interfaz. También me ayudó a encontrar errores,
-a pensar en casos de uso que yo no veía y a ordenar este documento.
+servicios, los tests, las consultas SQL y la interfaz. También me ayudó a ordenar este documento.
 
 **Qué hice yo.** Elegí las tecnologías entre las opciones que me presentó, definí el modelo
-de datos y escribí, con su guía, la mayoría de las migraciones. Decidí cómo organizar las
-carpetas y qué hacer donde el enunciado no decía. Probé cada parte con Postman y en la interfaz.
+de datos y escribí, con su guía, la mayoría de las migraciones. Organicé el backend por capas
+y decidí qué hacer donde el enunciado no decía. Probé cada parte con Postman y en la interfaz.
 
-**Qué fue lo más difícil.** El respaldo: entender que la copia es un archivo y que solo
-sirve si se comprueba restaurándola.
+**Dónde cambié de opinión.** Pensaba respaldar cada semana. Al ver que se podían perder
+varios días de pagos, lo cambié a diario.
 
-**Qué aprendí y qué debo reforzar.** Mis proyectos anteriores usaban sobre todo MongoDB, y
-este me sirvió para practicar un modelo relacional completo: migraciones con Knex,
-restricciones únicas y transacciones aplicadas a pagos. Todavía debo reforzar los tests y el
-código de los servicios.
+**Un error que me enseñó algo.** Después de un cambio, registrar pagos empezó a fallar
+aunque todos los tests pasaban: probaban los cálculos, no los servicios. Lo encontré usando la
+interfaz. Como todo va en una transacción, no quedó ningún dato a medias.
 
 ## Mejoras a futuro
 
-- Tests de los servicios contra una base de datos de prueba.
-- Límite de créditos por persona.
-- Corrección de datos del cliente con permiso de un administrador y seguimiento.
-- Verificar la cédula física al crear el crédito.
+1. **Tests de los servicios** contra una base de prueba, incluidos dos pagos al mismo tiempo.
+   Habrían detectado el error que cuento arriba.
+2. **Anular pagos en vez de borrarlos,** guardando el motivo, quién lo hizo y cuándo. Hoy,
+   corregir un pago duplicado exige entrar a la base.
+3. **Inicio de sesión con roles** de cajera y administrador, para saber quién registró cada pago.
+4. **Leer la referencia del comprobante** o del datáfono en vez de escribirla. Evita los
+   duplicados por un error al digitar.
+5. **Corregir los datos de un cliente** con aprobación del administrador e historial de cambios.
+   Hoy, una cédula registrada con otro nombre solo se rechaza.
+6. **Respaldo automático con aviso si falla,** y una restauración de prueba cada mes.
+7. **Páginas en la lista de créditos.** Hoy se cargan todos, y con miles sería lenta.
+8. **Tope de valores en el API.** La interfaz limita los montos a nueve cifras, pero el API
+   todavía no.
