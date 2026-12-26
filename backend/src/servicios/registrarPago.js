@@ -44,7 +44,7 @@ async function registrarPago({ creditoId, monto, fechaPago, referencia }) {
         return { pagoId: existente.id, yaRegistrado: true, aplicaciones };
       }
 
-      const cuotas = await obtenerCuotas(trx, credito.id);
+      const cuotas = await obtenerCuotas(trx, [credito.id]);
       const aplicaciones = repartirPago(cuotas, monto);
 
       const [pagoId] = await trx('pagos').insert({

@@ -1,5 +1,7 @@
 import { Link, Route, Routes } from 'react-router-dom';
 import ListaCreditos from './pages/ListaCreditos.jsx';
+import CrearCredito from './pages/CrearCredito.jsx';
+import DetalleCredito from './pages/DetalleCredito.jsx';
 
 export default function App() {
   return (
@@ -15,6 +17,8 @@ export default function App() {
       <main className="mx-auto max-w-5xl px-4 py-8">
         <Routes>
           <Route path="/" element={<ListaCreditos />} />
+          <Route path="/nuevo" element={<CrearCredito />} />
+          <Route path="/creditos/:id" element={<DetalleCredito />} />
         </Routes>
       </main>
     </div>
