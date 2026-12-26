@@ -12,9 +12,7 @@ function esFechaValida(texto) {
 }
 
 // La fecha de hoy en Colombia, sin importar dónde corra el servidor.
-function hoyEnColombia() {
-  return new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Bogota' }).format(new Date());
-}
+const { hoyEnColombia } = require('./fechas');
 
 function validarCredito(datos = {}) {
   const { cedula, nombre, valorEquipo, cuotaInicial, numeroCuotas, fechaInicio } = datos;

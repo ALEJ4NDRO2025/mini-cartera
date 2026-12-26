@@ -2,14 +2,15 @@ const db = require('../db');
 const {repartirPago} = require('../logica/pagos');
 const {ErrorDeNegocio} = require ('../errores');
 
-// Cuotas del crédito con lo que lleva pagado cada una.
-async function obtenerCuotas(conexion, creditoId) {
+// Cuotas de uno o varios créditos, con lo que lleva pagado cada una.
+async function obtenerCuotas(conexion, creditoIds) {
   const filas = await conexion('cuotas as c')
     .leftJoin('pago_cuota as pc', 'pc.cuota_id', 'c.id')
-    .where('c.credito_id', creditoId)
-    .groupBy('c.id', 'c.numero', 'c.fecha_vencimiento', 'c.valor')
-    .orderBy('c.numero')
-    .select('c.id', 'c.numero', 'c.fecha_vencimiento', 'c.valor')
+    .whereIn('c.credito_id', creditoIds)
+    .groupBy('c.id', 'c.credito_id', 'c.numero', 'c.fecha_vencimiento', 'c.valor')
+    .orderBy(['c.credito_id', 'c.numero'])
+    .select('c.id', 'c.credito_id as creditoId', 'c.numero',
+      'c.fecha_vencimiento as fechaVencimiento', 'c.valor')
     .sum({ pagado: 'pc.monto_aplicado' });
 
   // MySQL devuelve las sumas como texto, o null si no hay pagos.
