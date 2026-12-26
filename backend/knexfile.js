@@ -1,3 +1,4 @@
+// Configura la conexión a MySQL y la carpeta de migraciones.
 const path = require('node:path');
 require('dotenv').config({ path: path.join(__dirname, '../.env') });
 
@@ -9,8 +10,7 @@ module.exports = {
     database: process.env.DB_NAME,
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
-    dateStrings: ['DATE'],
-        password: process.env.DB_PASSWORD,
+    // Las fechas llegan como texto para que la zona horaria no corra el día.
     dateStrings: ['DATE'],
     // Solo para desarrollo local: la conexión no sale de este equipo.
     allowPublicKeyRetrieval: true,
@@ -19,6 +19,3 @@ module.exports = {
     directory: path.join(__dirname, 'migrations'),
   },
 };
-
-
-//encargado de modelar la base de datos, crear tablas y relaciones entre ellas.

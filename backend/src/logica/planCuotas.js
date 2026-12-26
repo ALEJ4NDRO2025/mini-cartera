@@ -1,25 +1,29 @@
-const PORCENTAJE_INTERES_MENSUAL = 2;// porcentaje
+// Interés simple mensual (R2).
+const PORCENTAJE_INTERES_MENSUAL = 2;
 
+// Lo financiado más el interés, redondeado al peso (R2).
 function calcularTotal(valorEquipo, cuotaInicial, numeroCuotas) {
   const financiado = valorEquipo - cuotaInicial;
   const porcentajeTotal = 100 + PORCENTAJE_INTERES_MENSUAL * numeroCuotas;
-  return Math.round((financiado * porcentajeTotal) / 100);//calcula el 112 de el valor total
+  return Math.round((financiado * porcentajeTotal) / 100);
 }
 
-function calcularValores(total, numeroCuotas) { //de cuanto cada cuota
+// Cuotas iguales sin decimales; la última recoge lo que falta (R3).
+function calcularValores(total, numeroCuotas) {
   const valorCuota = Math.floor(total / numeroCuotas);
   const ultimaCuota = total - valorCuota * (numeroCuotas - 1);
 
-  const valores = [];//devuelve una lista donde se guarda nlos valores de cada cuota
+  const valores = [];
   for (let numero = 1; numero <= numeroCuotas; numero++) {
     valores.push(numero === numeroCuotas ? ultimaCuota : valorCuota);
   }
   return valores;
 }
 
-
+// Se cuenta desde la fecha de inicio para no perder el día original (R4).
 function calcularVencimiento(fechaInicio, numero) {
   const [anio, mes, dia] = fechaInicio.split('-').map(Number);
+  // El día 0 del mes siguiente es el último día del mes que buscamos.
   const ultimoDiaDelMes = new Date(Date.UTC(anio, mes + numero, 0)).getUTCDate();
   const diaVencimiento = Math.min(dia, ultimoDiaDelMes);
   return new Date(Date.UTC(anio, mes - 1 + numero, diaVencimiento))
